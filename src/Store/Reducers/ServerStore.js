@@ -4,7 +4,7 @@ const useServerStore = defineStore('server', {
     state: () => ({server: ''}),
     actions: {
         updateServer(action) {
-            this.server = action.payload.server;
+            this.server = action;
         }
     }
 });

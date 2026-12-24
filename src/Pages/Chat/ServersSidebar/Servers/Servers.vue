@@ -1,17 +1,14 @@
 <script setup lang="ts">
-    import {ref} from 'vue';
     import Server from './Server';
-
-    const server = ref('tonight');
 
 </script>
 
 <template>
     <ul class="servers">
-        <Server :name="'tonight'" :time="'19:00'" v-model="server"/>
-        <Server :name="'tomorrow'" :time="'21:00'" v-model="server"/>
-        <Server :name="'wed'" :time="'25 nov'" v-model="server"/>
-        <Server :name="'fri'" :time="'13 nov'" v-model="server"/>
+        <Server :name="'tonight'" :time="'19:00'"/>
+        <Server :name="'tomorrow'" :time="'21:00'"/>
+        <Server :name="'wed'" :time="'25 nov'"/>
+        <Server :name="'fri'" :time="'13 nov'"/>
         <button class="add_server">
             +
         </button>

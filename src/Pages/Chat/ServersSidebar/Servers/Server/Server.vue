@@ -1,15 +1,18 @@
 <script setup lang="ts">
     import { computed } from 'vue';
+    import { storeToRefs } from 'pinia';
+    import {useServerStore} from '@/Store';
+    import {motion} from 'motion-v';
 
     type Props = {
         name: string,
         time: string
     }
-    type State = {
-        server: string
-    }
     const {name, time} = defineProps<Props>();
-    const server = defineModel<State>();
+    const store = useServerStore();
+    const {server} = storeToRefs(store);
+    const {updateServer} = store;
+
     const selectedImageStyles = computed(() => {
         return server.value === name ? {borderColor: 'var(--preset-color-yellow-1)'} : {};
     })
@@ -18,15 +21,15 @@
     })
 
     const handleServer = () => {
-        server.value = name;
+       updateServer(name);
     }
 </script>
 
 <template>
     <article class="server" @click="handleServer">
-        <div class="selected_line"/>
+        <motion.div v-if="server === name" class="selected_line" layoutId="line"/> 
         <div class="server_image" :style="selectedImageStyles">
-        
+            <div v-if="false" class="dot"/> 
         </div>
         <p class="server_title" :style="selectedTitleStyles">
             {{name}}
@@ -39,11 +42,14 @@
 
 <style scoped>
     .server{
+        width: 100%;
+        height: fit-content;
         display: flex;
         flex-direction: column;
         gap: 5px;
         align-items: center;
         cursor: pointer;
+        position: relative;
     }
 
     .server_image{
@@ -54,6 +60,7 @@
         border: 2px solid transparent;
         background-clip: content-box;
         padding: 3px;
+        position: relative;
     }
 
     .server_title{
@@ -78,10 +85,25 @@
     }
 
     .selected_line{
-        width: 3px;
-        height: 6px;
+        width: 5px;
+        height: 37px;
         border-top-right-radius: 4px;
         border-bottom-right-radius: 4px;
-        color: var(--preset-color-white-1);
+        background-color: var(--preset-color-white-1);
+        position: absolute;
+        top: 7px;
+        left: 0px;
+        z-index: var(--fourth-layer);
+    }
+
+    .dot{
+        width: 12px;
+        height: 12px;
+        border-radius: 100%;
+        background-color: var(--preset-color-white-1);
+        border: 3px solid black;
+        position: absolute;
+        top: 0px;
+        right: 0px;
     }
 </style>
