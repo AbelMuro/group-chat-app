@@ -1,16 +1,36 @@
 <script setup lang="ts">
+    import {useServerStore} from '@/Store';
+    import { storeToRefs } from 'pinia';
+    import icons from './icons';
+
+    type Props = {
+        role: 'user' | 'admin' | 'guest';
+        name: string,
+        notifications: number,
+        id: string
+    }
+
+    const {role, name, notifications, id} = defineProps<Props>();
+    const store = useServerStore();
+    const {chat} = storeToRefs(store);
+    const {updateChat} = store;
+
+    const handleClick = () => {
+        updateChat(id);
+    }
 
 </script>
 
 <template>
-    <li class="channel">
-        <button>
-            <span class="permission">
+    <li>
+        <button class="channel" @click="handleClick">
+            <img class="admin" :src="icons['lock']" v-if="role === 'admin'"/>
+            <span class="permission" v-else>
                 #
             </span>
-            thursday-run
+            {{name}}
             <div class="notification">
-                4
+                {{notifications}}
             </div>
         </button>
     </li>
@@ -19,16 +39,13 @@
 <style scoped>
     .channel{
         width: 100%;
-    }
-
-    .channel > button{
-        width: 100%;
         height: fit-content;
-        padding: 10px 20px;
+        padding: 10px 15px 10px 20px;
         border-radius: 10px;
-        display: flex;
+        display: grid;
+        grid-template-columns: auto auto 1fr;
         align-items: center;
-        gap: 15px;
+        column-gap: 15px;
         border: none;
         text-align: left;
         background-color: transparent;
@@ -38,27 +55,32 @@
         font-weight: 500;
         line-height: var(--preset-text-5-line-height);
         letter-spacing: var(--preset-text-5-letter-spacing);
-        position: relative;
         cursor: pointer;
     }
 
-     .channel > button:hover{
+    .channel:hover{
         background-color: var(--preset-color-green-3);
-     }
+    }
+
+    .channel:active{
+        background-color: var(--preset-color-green-4);
+    }
 
     .permission{
         font-family: var(--preset-font-family-2);
     }
 
+    .admin{
+        width: 15px;
+        object-fit: contain;
+    }
+
     .notification{
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        right: 15px;
-        margin: auto;
         min-width: 20px;
         width: fit-content;
-        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         height: 20px;
         border-radius: 100%;
         background-color: var(--preset-color-yellow-1);
@@ -68,6 +90,7 @@
         font-weight: 400;
         line-height: var(--preset-text-5-line-height);
         letter-spacing: var(--preset-text-5-letter-spacing);
+        justify-self: end;
     }
 
 </style>

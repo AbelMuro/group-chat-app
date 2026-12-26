@@ -33,7 +33,7 @@
         width: 100%;
         height: 40px;
         border-radius: 5px;
-        padding: 5px 5px 5px 40px;
+        padding: 5px 5px 5px 45px;
         background-color: var(--preset-color-green-2);
         border: 1px solid transparent;
         color: var(--preset-color-white-1);
@@ -59,7 +59,7 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        left: 10px;
+        left: 20px;
         margin: auto;
     }
 </style>

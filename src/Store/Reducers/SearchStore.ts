@@ -1,9 +1,13 @@
 import {defineStore} from 'pinia';
 
+type InitialState = {
+    search: string
+}
+
 const useSearchStore = defineStore('search', {
-    state: () => ({search: ''}),
+    state: () : InitialState => ({search: ''}),
     actions: {
-        updateSearch(action) {
+        updateSearch(action: string) {
             this.search = action;
         }
     }

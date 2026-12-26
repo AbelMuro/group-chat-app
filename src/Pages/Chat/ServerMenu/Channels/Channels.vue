@@ -7,7 +7,7 @@
         <li class="channels_title">
             CHANNELS
         </li>
-        <Channel/>
+        <Channel name="thursday-run" role="user" :notifications="1" id="''"/>
     </ul>
 </template>
 

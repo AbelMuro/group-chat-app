@@ -1,21 +1,30 @@
 <script setup lang="ts">
     import SearchBar from './SearchBar';
     import Channels from './Channels';
+    import DirectMessages from './DirectMessages';
+    import UserAccount from './UserAccount';
 </script>
 
 <template>
     <menu class="menu">
-        <header class="menu_header">
-            <div class="server_icon" />
-            <h1 class="server_name">
-                Lockside Runners
-            </h1>
-            <p class="server_members">
-                12 members
-            </p>
-        </header>
-        <SearchBar/>
-        <Channels/>
+        <section>
+            <header class="menu_header">
+                <div class="server_icon" />
+                <h1 class="server_name">
+                    Lockside Runners
+                </h1>
+                <p class="server_members">
+                    12 members
+                </p>
+            </header>
+            <SearchBar/>
+            <div class="container">
+                <Channels/>
+                <DirectMessages />
+            </div>
+        </section>
+
+        <UserAccount/>
     </menu>
 </template>
 
@@ -23,12 +32,21 @@
     .menu{
         width: 300px;
         height: 100vh;
-        padding: 10px;
         margin: 0px;
+        padding: 0px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-color: var(--preset-color-green-1);
+    }
+
+    .menu > section:nth-child(1){
+        width: 100%;
+        height: 100%;
+        padding: 10px;
         display: flex;
         flex-direction: column;
         gap: 15px;
-        background-color: var(--preset-color-green-1);
     }
 
     .menu_header{
@@ -72,4 +90,26 @@
         margin: 0px;
         color: var(--preset-color-white-2);
     }
+
+    .container{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: fit-content;
+        overflow: auto;
+        scrollbar-width: 14px;
+        scrollbar-color: var(--preset-color-green-4) transparent;
+    }
+
+    .container::-webkit-scrollbar{
+        width: 10px;
+        background-color: transparent;
+    }
+
+    .container::-webkit-scrollbar-thumb{       
+        background-color: var(--preset-color-green-4);
+        border-radius: 10px;
+    }
+
 </style>

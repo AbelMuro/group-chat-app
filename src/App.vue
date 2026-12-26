@@ -2,8 +2,7 @@
     import Chat from './Pages/Chat';
 
     /* 
-        this is where i left off, i need to create a feature in the Channel component that
-        decides which icon to use based on the current permission
+        this is where i left off, i need to dynamically style the channel and message components that are currently selected
 
     */
 </script>
@@ -34,11 +33,13 @@
     }
 
     :root {
-        --preset-color-black-1: rgb(0, 2, 19);
+        --preset-color-black-1: #131418ff;
 
         --preset-color-green-1: #1f4a36;
         --preset-color-green-2: #113e2a;
         --preset-color-green-3: #18593c;
+        --preset-color-green-4: #237b53;
+        --preset-color-green-5: #40e57fff;
         
 
         --preset-color-yellow-1: #fdde01;
@@ -48,6 +49,7 @@
 
         --preset-color-white-1: #fefeff;
         --preset-color-white-2: #92b8a6;
+        --preset-color-white-3: #2a5541ff;
 
         --preset-font-family-1: 'roboto';
         --preset-font-family-2: 'bebas neue';

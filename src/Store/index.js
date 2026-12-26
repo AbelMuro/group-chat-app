@@ -1,4 +1,4 @@
-import useServerStore from './Reducers/ServerStore.js';
-import useSearchStore from './Reducers/SearchStore.js';
+import useServerStore from './Reducers/ServerStore';
+import useSearchStore from './Reducers/SearchStore';
 
 export {useServerStore, useSearchStore};
