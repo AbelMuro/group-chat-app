@@ -2,7 +2,7 @@
     import Chat from './Pages/Chat';
 
     /* 
-        this is where i left off, i need to dynamically style the channel and message components that are currently selected
+        this is where i left off, i need to finish the <Announcement/> components
 
     */
 </script>
@@ -34,18 +34,24 @@
 
     :root {
         --preset-color-black-1: #131418ff;
+        --preset-color-black-2: #0e1e19ff;
 
-        --preset-color-green-1: #1f4a36;
-        --preset-color-green-2: #113e2a;
-        --preset-color-green-3: #18593c;
-        --preset-color-green-4: #237b53;
-        --preset-color-green-5: #40e57fff;
+        --preset-color-green-1: #113e2aff;
+        --preset-color-green-2: #1f4a36;
+        --preset-color-green-3: #256347;
+        --preset-color-green-4: #1e724c;
+        --preset-color-green-5: #237b53;
+        --preset-color-green-6: #40e57fff;
+        --preset-color-green-selected: #2e5b46ff;
         
 
         --preset-color-yellow-1: #fdde01;
 
         --preset-color-grey-1: rgb(65, 65, 65);
         --preset-color-grey-2: rgb(147, 147, 147);
+        --preset-color-grey-3: #989a99ff;
+        --preset-color-grey-4: #ebedecff;
+
 
         --preset-color-white-1: #fefeff;
         --preset-color-white-2: #92b8a6;
@@ -66,7 +72,7 @@
 
         --preset-text-3-font-size: 3rem;
         --preset-text-3-font-weight: 600;
-        --preset-text-3-line-height: 2rem;
+        --preset-text-3-line-height: 3rem;
         --preset-text-3-letter-spacing: 0px;
 
         --preset-text-4-font-size: 1.6rem;

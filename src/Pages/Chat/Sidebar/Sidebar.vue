@@ -19,6 +19,7 @@
         flex-direction: column;
         gap: 15px;
         padding: 25px 0px;
+        flex-shrink: 0;
     }
 
     .logo{

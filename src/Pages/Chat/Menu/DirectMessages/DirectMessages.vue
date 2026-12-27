@@ -1,33 +1,33 @@
 <script setup lang="ts">
-    import Channel from './Channel';
+    import Message from './Message';
 </script>
 
 <template>
-    <ul class="channels">
-        <li class="channels_title">
-            CHANNELS
+    <ul class="messages">
+        <li class="messages_title">
+            DIRECT MESSAGES
         </li>
-        <Channel name="thursday-run" role="user" :notifications="1" id="''"/>
+        <Message :sender="'Fran Whitlock'" imageUrl="''" :notifications="3" id="fran"/>
     </ul>
 </template>
 
 <style scoped>
-    .channels{
+    .messages{
         width: 100%;
         display: flex;
         flex-direction: column;
         list-style-type: none;
-        margin: 0px;
         padding: 0px;
+        margin: 0px;
     }
 
-    .channels_title{
+    .messages_title{
+        padding: 0px 0px 0px 10px;
         color: var(--preset-color-white-2);
         font-family: var(--preset-font-family-2);
         font-size: var(--preset-text-4-font-size);
         font-weight: var(--preset-text-4-font-weight);
         line-height: var(--preset-text-4-line-height);
         letter-spacing: var(--preset-text-4-letter-spacing);
-        margin: 0px 0px 0px 10px;
     }
 </style>

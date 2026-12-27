@@ -23,7 +23,7 @@
 
 <template>
     <li>
-        <button class="channel" @click="handleClick">
+        <button class="channel" @click="handleClick" :style="chat === id ? {backgroundColor: 'var(--preset-color-green-selected)'} : {}">
             <img class="admin" :src="icons['lock']" v-if="role === 'admin'"/>
             <span class="permission" v-else>
                 #

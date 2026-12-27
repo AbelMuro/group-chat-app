@@ -23,7 +23,6 @@
                 <DirectMessages />
             </div>
         </section>
-
         <UserAccount/>
     </menu>
 </template>
@@ -37,7 +36,8 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background-color: var(--preset-color-green-1);
+        background-color: var(--preset-color-green-2);
+        flex-shrink: 0;
     }
 
     .menu > section:nth-child(1){

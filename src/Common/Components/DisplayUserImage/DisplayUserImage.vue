@@ -17,7 +17,7 @@
         width: 10px;
         height: 10px;
         border-radius: 100%;
-        background-color: var(--preset-color-green-5);
+        background-color: var(--preset-color-green-6);
         border: 2px solid black;
         position: absolute;
         bottom: -1px;

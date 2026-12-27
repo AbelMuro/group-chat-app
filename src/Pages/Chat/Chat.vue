@@ -1,12 +1,14 @@
 <script setup lang="ts">
-    import ServersSidebar from './ServersSidebar';
-    import ServerMenu from './ServerMenu';
+    import Sidebar from './Sidebar';
+    import Menu from './Menu';
+    import HeaderBar from './HeaderBar';
 </script>
 
 <template>
     <section class="container">
-        <ServersSidebar/>
-        <ServerMenu/>
+        <Sidebar/>
+        <Menu/>
+        <HeaderBar/>
     </section>
 </template>
 

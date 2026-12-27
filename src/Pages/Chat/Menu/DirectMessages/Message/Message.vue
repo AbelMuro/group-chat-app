@@ -23,7 +23,7 @@
 
 <template>
     <li>
-        <button class="message" @click="handleClick">
+        <button class="message" @click="handleClick" :style="chat === id ? {backgroundColor: 'var(--preset-color-green-selected)'} : {}">
             <DisplayUserImage :dimensions="'25px'"/>
             <p class="message_sender_name">
                 {{sender}}

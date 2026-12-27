@@ -34,7 +34,7 @@
         height: 40px;
         border-radius: 5px;
         padding: 5px 5px 5px 45px;
-        background-color: var(--preset-color-green-2);
+        background-color: var(--preset-color-green-1);
         border: 1px solid transparent;
         color: var(--preset-color-white-1);
         font-family: var(--preset-font-family-1);
