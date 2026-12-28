@@ -2,7 +2,7 @@
     import Chat from './Pages/Chat';
 
     /* 
-        this is where i left off, i need to finish the <Announcement/> components
+        this is where i left off, i need to start creating the <DisplayMessages/> component
 
     */
 </script>
@@ -23,13 +23,13 @@
 
 
     @font-face {
-        font-family: 'roboto';
-        src: url('../public/fonts/Roboto.ttf') format('truetype');
+        font-family: 'albertsans';
+        src: url('../public/fonts/albertsans.ttf') format('truetype');
     }    
 
     @font-face{
-        font-family: 'bebas neue';
-        src: url('../public/fonts/BebasNeue.ttf') format('truetype');
+        font-family: 'antonio';
+        src: url('../public/fonts/antonio.ttf') format('truetype');
     }
 
     :root {
@@ -42,6 +42,9 @@
         --preset-color-green-4: #1e724c;
         --preset-color-green-5: #237b53;
         --preset-color-green-6: #40e57fff;
+        --preset-color-green-7: #edf6f1ff;
+        --preset-color-green-8: #d4dfd9ff;
+
         --preset-color-green-selected: #2e5b46ff;
         
 
@@ -57,8 +60,9 @@
         --preset-color-white-2: #92b8a6;
         --preset-color-white-3: #2a5541ff;
 
-        --preset-font-family-1: 'roboto';
-        --preset-font-family-2: 'bebas neue';
+
+        --preset-font-family-1: 'albertsans';
+        --preset-font-family-2: 'antonio';
         
         --preset-text-1-font-size: 5rem;
         --preset-text-1-font-weight: 800;
@@ -77,12 +81,12 @@
 
         --preset-text-4-font-size: 1.6rem;
         --preset-text-4-font-weight: 300;
-        --preset-text-4-line-height: 1.8rem;
+        --preset-text-4-line-height: 2rem;
         --preset-text-4-letter-spacing: 0px;
 
         --preset-text-5-font-size: 1rem;
         --preset-text-5-font-weight: 300;
-        --preset-text-5-line-height: 1.1rem;
+        --preset-text-5-line-height: 1.3rem;
         --preset-text-5-letter-spacing: 0px;
 
         --preset-text-6-font-size: 0.7rem;

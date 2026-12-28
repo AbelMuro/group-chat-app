@@ -38,6 +38,8 @@
         justify-content: space-between;
         background-color: var(--preset-color-green-2);
         flex-shrink: 0;
+        grid-column: 2/3;
+        grid-row: 1/3;
     }
 
     .menu > section:nth-child(1){

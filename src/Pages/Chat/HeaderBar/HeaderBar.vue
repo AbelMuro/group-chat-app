@@ -2,7 +2,7 @@
     import Search from './Search';
     import OnlineUsers from './OnlineUsers';
     import Pins from './Pins';
-    import Announcement from './Announcement';
+    import Event from './Event';
 </script>
 
 <template>
@@ -19,17 +19,14 @@
             <OnlineUsers/>
             <Pins/>
         </section>
-        <Announcement/>
-        <div class="header_data">
-
-        </div>
+        <Event/>
     </header>
 </template>
 
 <style scoped>
      .header{
         width: 100%;
-        height: 150px;
+        height: fit-content;
         padding: 25px;
         background-color: white;
         border-bottom: 1px solid var(--preset-color-grey-4);
@@ -37,6 +34,8 @@
         grid-template-columns: auto 1fr auto;
         align-content: start;
         gap: 15px;
+        grid-column: 3/4;
+        grid-row: 1/2;
     }
 
     .header_title{
@@ -44,12 +43,9 @@
         height: fit-content;
         margin: 0px;
         display: flex;
-        align-items: center;
+        align-items: start;
         justify-content: center;
-        gap: 10px
-    }
-
-    .header_title{
+        gap: 10px;
         color: var(--preset-color-black-2);
         font-family: var(--preset-font-family-2);
         font-size: var(--preset-text-3-font-size);
@@ -87,9 +83,6 @@
         align-self: center;
     }
 
-    .header_data{
-        grid-column: 1/4;
-        grid-row: 2/3;
-    }
+
 
 </style>

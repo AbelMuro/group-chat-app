@@ -20,6 +20,8 @@
         gap: 15px;
         padding: 25px 0px;
         flex-shrink: 0;
+        grid-column: 1/2;
+        grid-row: 1/3;
     }
 
     .logo{
