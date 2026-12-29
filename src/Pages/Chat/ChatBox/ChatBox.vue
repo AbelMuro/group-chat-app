@@ -21,6 +21,7 @@
         flex-direction: column;
         grid-column: 3/4;
         grid-row: 2/3;
+        gap: 10px;
     }
 
 </style>

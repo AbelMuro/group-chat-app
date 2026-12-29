@@ -2,7 +2,7 @@
     import Chat from './Pages/Chat';
 
     /* 
-        this is where i left off, i need to start creating the <DisplayMessages/> component
+        this is where i left off, i need to continue designing the DisplayMessages component
 
     */
 </script>
@@ -52,7 +52,7 @@
 
         --preset-color-grey-1: rgb(65, 65, 65);
         --preset-color-grey-2: rgb(147, 147, 147);
-        --preset-color-grey-3: #989a99ff;
+        --preset-color-grey-3: #919493ff;
         --preset-color-grey-4: #ebedecff;
 
 
