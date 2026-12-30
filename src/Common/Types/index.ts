@@ -1,3 +1,1 @@
-import {Emoji, Emojis} from './Types';
-
-export {Emoji, Emojis};
+export type {Emoji, Emojis, Message, Messages} from './Types';

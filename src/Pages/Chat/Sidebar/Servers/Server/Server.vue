@@ -10,14 +10,14 @@
     }
     const {name, time} = defineProps<Props>();
     const store = useServerStore();
-    const {server} = storeToRefs(store);
+    const {serverId} = storeToRefs(store);
     const {updateServer} = store;
 
     const selectedImageStyles = computed(() => {
-        return server.value === name ? {borderColor: 'var(--preset-color-yellow-1)'} : {};
+        return serverId.value === name ? {borderColor: 'var(--preset-color-yellow-1)'} : {};
     })
     const selectedTitleStyles = computed(() => {
-        return server.value === name ? {color: 'var(--preset-color-yellow-1)'} : {}
+        return serverId.value === name ? {color: 'var(--preset-color-yellow-1)'} : {}
     })
 
     const handleServer = () => {
@@ -27,7 +27,7 @@
 
 <template>
     <article class="server" @click="handleServer">
-        <motion.div v-if="server === name" class="selected_line" layoutId="line"/> 
+        <motion.div v-if="serverId === name" class="selected_line" layoutId="line"/> 
         <div class="server_image" :style="selectedImageStyles">
             <div v-if="false" class="dot"/> 
         </div>

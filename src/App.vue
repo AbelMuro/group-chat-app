@@ -2,7 +2,7 @@
     import Chat from './Pages/Chat';
 
     /* 
-        this is where i left off, i need to continue designing the DisplayMessages component
+        this is where i left off, i need to start implementing the search feature in the Menu component
 
     */
 </script>

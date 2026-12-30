@@ -3,7 +3,7 @@
 </script>
 
 <template>
-    <ul class="messages">
+    <ul class="direct_messages">
         <li class="messages_title">
             DIRECT MESSAGES
         </li>
@@ -12,7 +12,7 @@
 </template>
 
 <style scoped>
-    .messages{
+    .direct_messages{
         width: 100%;
         display: flex;
         flex-direction: column;

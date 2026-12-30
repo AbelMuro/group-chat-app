@@ -1,21 +1,21 @@
 import {defineStore} from 'pinia';
 
 type InitialState = {
-    server: string,
-    chat: string
+    serverId: string,
+    chatId: string,
 }
 
 const useServerStore = defineStore('server', {
     state: () : InitialState => ({
-        server: '',
-        chat: '',
+        serverId: '',
+        chatId: ''
     }),
     actions: {
-        updateServer(action : string) {
-            this.server = action;
+        updateServerId(action : string) {
+            this.serverId = action;
         },
-        updateChat(action : string){
-            this.chat = action;
+        updateChatId(action : string){
+            this.chatId = action;
         }
     }
 });

@@ -1,10 +1,26 @@
 <script setup lang="ts">
     import EmojiButton from './EmojiButton';
     import DisplayEmojis from './DisplayEmojis';
+    import {useIntersectionObserver} from '@/Common/Hooks';
     import {ref} from 'vue';
-    import {Emojis, Emoji} from '@/Common/Types';
+    import type {Emojis, Emoji, Message} from '../../../../../Common/Types';
 
+
+    const {id, name, datePosted, message, read} = defineProps<Message>();
+    const lastUnreadMessageId = defineModel<string>();
     const emojis = ref<Emojis>([]);
+    const target = useIntersectionObserver((entries : Array<IntersectionObserverEntry>) => {
+        entries.forEach((entry : any) => {
+            if(read) 
+                return;
+            else if(entry.isIntersecting){
+                console.log('in viewport')
+            }
+            else{
+            
+            }
+        })
+    }, {threshold: 0.5});
 
     const handleEmojis = (emojiId : string) : void => {
         let emojiExists = false;
@@ -18,29 +34,35 @@
         });
 
         if(!emojiExists)
-            emojis.value.push({name: emojiId, quantity: 1});
+            emojis.value.push({name: emojiId, quantity: 1, user: ''});
     }
 
     
 </script>
 
 <template>
-    <article class="message">
+    <article class="message" :ref="(ref) => {target = ref}">
         <div class="message_owner_image"></div>
         <h1 class="message_owner_name">
-            Dele Adeyemi
+            {{name}}
         </h1>
         <p class="message_dateposted">
-            17:31
+            {{datePosted}}
         </p>
         <p class="message_content">
-            From the summer, when we still had the light
+           {{message}}
         </p>
         <div class="message_buttons">
             <DisplayEmojis v-model="emojis" :handleEmojis="handleEmojis"/>
             <EmojiButton v-model="emojis" :handleEmojis="handleEmojis"/>
         </div>
     </article>
+    <div class="new_message" v-if="id === lastUnreadMessageId">
+        <hr class="new_line"/>
+        <div class="new">
+            NEW
+        </div>
+    </div>
 </template>
 
 <style scoped>
@@ -101,4 +123,34 @@
         grid-row: 3/4;
         grid-column: 2/4;
     }
+
+    .new_message{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .new_line{
+        width: 95%;
+        height: 3px;
+        border-radius: 10px;
+        background-color: var(--preset-color-yellow-1);
+        border: none;
+        padding: 0px;
+        margin: 0px;
+    }
+
+    .new{
+        padding: 5px;
+        border-radius: 10px;
+        color: var(--preset-color-black-1);        
+        background-color: var(--preset-color-yellow-1);  
+        font-family: var(--preset-font-family-2);
+        font-size: var(--preset-text-5-font-size);
+        font-weight: 500;
+        line-height: var(--preset-text-5-line-height);
+        letter-spacing: var(--preset-text-5-letter-spacing);
+    }
+    
 </style>
