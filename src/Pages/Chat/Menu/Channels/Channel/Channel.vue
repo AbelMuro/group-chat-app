@@ -1,35 +1,31 @@
 <script setup lang="ts">
+    import {watch} from 'vue';
     import {useServerStore} from '@/Store';
     import { storeToRefs } from 'pinia';
+    import {Channel} from '../../../../../Common/Types';
     import icons from './icons';
 
-    type Props = {
-        role: 'user' | 'admin' | 'guest';
-        name: string,
-        notifications: number,
-        id: string
-    }
-
-    const {role, name, notifications, id} = defineProps<Props>();
+    const {permission, name, notifications, channelId : currentChannelId} = defineProps<Channel>();
     const store = useServerStore();
-    const {chat} = storeToRefs(store);
-    const {updateChat} = store;
+    const {channelId} = storeToRefs(store);
+    const {updateChannelId} = store;
 
     const handleClick = () => {
-        updateChat(id);
+        updateChannelId(currentChannelId);
     }
+
 
 </script>
 
 <template>
     <li>
-        <button class="channel" @click="handleClick" :style="chat === id ? {backgroundColor: 'var(--preset-color-green-selected)'} : {}">
-            <img class="admin" :src="icons['lock']" v-if="role === 'admin'"/>
+        <button class="channel" @click="handleClick" :style="channelId === currentChannelId? {backgroundColor: 'var(--preset-color-green-selected)'} : {}">
+            <img class="admin" :src="icons['lock']" v-if="permission === 'admin'"/>
             <span class="permission" v-else>
                 #
             </span>
             {{name}}
-            <div class="notification">
+            <div class="notification" v-if="notifications !== 0">
                 {{notifications}}
             </div>
         </button>

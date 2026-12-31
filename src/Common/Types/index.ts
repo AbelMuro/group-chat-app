@@ -1,1 +1,1 @@
-export type {Emoji, Emojis, Message, Messages} from './Types';
+export type {Emoji, Emojis, Message, Messages, Channel, Channels, DirectMessage, DirectMessages} from './Types';

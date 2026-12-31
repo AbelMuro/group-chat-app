@@ -15,3 +15,21 @@ export type Message = {
 }
 
 export type Messages = Array<Message>;
+
+export type Channel = {
+    name: string,
+    permission: 'member' | 'guest' | 'admin',
+    notifications: number,
+    channelId: string
+}
+
+export type Channels = Array<Channel>;
+
+export type DirectMessage = {
+    name: string,
+    unreadMessages: number,
+    userId: string,
+    channelId: string
+}
+
+export type DirectMessages = Array<DirectMessage>;

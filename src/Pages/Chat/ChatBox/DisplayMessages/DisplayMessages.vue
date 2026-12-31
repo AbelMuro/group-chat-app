@@ -1,11 +1,14 @@
 <script setup lang="ts">
-    import {ref} from 'vue';
+    import {ref, watch} from 'vue';
+    import {useChatSearchStore} from '@/Store';
+    import {storeToRefs} from 'pinia';
     import {Messages, Message as MessageType} from '@/Common/Types';
     import Message from './Message';
 
     const lastUnreadMessageId = ref<string>('');
-
-    const messages : Messages = [
+    const store = useChatSearchStore();
+    const {search} = storeToRefs(store);
+    const allMessages = ref<Messages>([
             {
                 id: "d",
                 name: "Dele Ayedemi",
@@ -55,18 +58,38 @@
                 message: "From the summer, when we still had the light",
                 read: true,
             },
-    ];
+    ]);
 
-    messages.forEach((message : MessageType) => {
+    const searchedMessages = ref<Messages>(allMessages.value);
+
+
+    allMessages.value.forEach((message : MessageType) => {
         if(!message.read)
             lastUnreadMessageId.value = message.id;
     });
+
+    watch(search, (search) => {
+        console.log(search);
+        if(!search){
+            searchedMessages.value = allMessages.value;
+            return;
+        }
+
+        searchedMessages.value = allMessages.value.filter((message : MessageType) => {
+            const name = message.name.toLowerCase();
+            const messageContent = message.message.toLowerCase();
+            const datePosted = message.datePosted.toLowerCase();
+
+            return name.startsWith(search.toLowerCase()) || messageContent.startsWith(search.toLowerCase()) || datePosted.startsWith(search.toLowerCase());
+        })
+
+    }, {immediate: true, flush: 'post'})
 
 </script>
 
 <template>
     <section class="messages">
-        <Message v-for="({id, name, datePosted, message, read}) in messages" 
+        <Message v-for="({id, name, datePosted, message, read}) in searchedMessages" 
             v-model="lastUnreadMessageId"        
             :id="id" 
             :name="name" 
@@ -74,6 +97,10 @@
             :message="message" 
             :read="read"
             />
+
+        <div class="no_messages" v-if="searchedMessages.length === 0">
+            There are no messages to display.
+        </div>
     </section>
 </template>
 
@@ -101,33 +128,18 @@
         border-radius: 10px;
     }
 
-    .new_message{
+    .no_messages{
         width: 100%;
+        height: 500px;
+        color: var(--preset-color-black-1);
+        font-family: var(--preset-font-family-1);
+        font-size: var(--preset-text-4-font-size);
+        font-weight: var(--preset-text-4-font-weight);
+        line-height: var(--preset-text-4-line-height);
+        letter-spacing: var(--preset-text-4-letter-spacing);
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
-    }
-
-    .new_line{
-        width: 95%;
-        height: 3px;
-        border-radius: 10px;
-        background-color: var(--preset-color-yellow-1);
-        border: none;
-        padding: 0px;
-        margin: 0px;
-    }
-
-    .new{
-        padding: 5px;
-        border-radius: 10px;
-        color: var(--preset-color-black-1);        
-        background-color: var(--preset-color-yellow-1);  
-        font-family: var(--preset-font-family-2);
-        font-size: var(--preset-text-5-font-size);
-        font-weight: 500;
-        line-height: var(--preset-text-5-line-height);
-        letter-spacing: var(--preset-text-5-letter-spacing);
     }
     
 </style>

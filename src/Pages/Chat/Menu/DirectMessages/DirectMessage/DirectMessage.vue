@@ -1,35 +1,29 @@
 <script setup lang="ts">
     import DisplayUserImage from '@/Common/Components/DisplayUserImage';
+    import { DirectMessage } from '../../../../../Common/Types';
     import {useServerStore} from '@/Store';
     import { storeToRefs } from 'pinia';
 
-    type Props = {
-        sender: string,
-        imageUrl: string,
-        notifications: number,
-        id: string
-    }
-
-    const {imageUrl, sender, notifications, id} = defineProps<Props>();
+    const {name, unreadMessages, userId, channelId : currentChannelId} = defineProps<DirectMessage>();
     const store = useServerStore();
-    const {chat} = storeToRefs(store);
-    const {updateChat} = store;
+    const {channelId} = storeToRefs(store);
+    const {updateChannelId} = store;
 
     const handleClick = () => {
-        updateChat(id);
+        updateChannelId(currentChannelId);
     }
 
 </script>
 
 <template>
     <li>
-        <button class="message" @click="handleClick" :style="chat === id ? {backgroundColor: 'var(--preset-color-green-selected)'} : {}">
+        <button class="message" @click="handleClick" :style="currentChannelId === channelId ? {backgroundColor: 'var(--preset-color-green-selected)'} : {}">
             <DisplayUserImage :dimensions="'25px'"/>
             <p class="message_sender_name">
-                {{sender}}
+                {{name}}
             </p>
-            <div class="notification">
-                {{notifications}}
+            <div class="notification" v-if="unreadMessages !== 0">
+                {{unreadMessages}}
             </div>
         </button>
     </li>

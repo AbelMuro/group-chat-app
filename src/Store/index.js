@@ -1,4 +1,5 @@
 import useServerStore from './Reducers/ServerStore';
-import useSearchStore from './Reducers/SearchStore';
+import useMenuSearchStore from './Reducers/MenuSearchStore';
+import useChatSearchStore from './Reducers/ChatSearchStore';
 
-export {useServerStore, useSearchStore};
+export {useServerStore, useMenuSearchStore, useChatSearchStore};

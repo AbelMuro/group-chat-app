@@ -2,7 +2,7 @@
     import Chat from './Pages/Chat';
 
     /* 
-        this is where i left off, i need to start implementing the search feature in the Menu component
+        this is where i left off, i need to add some animation to the Input component
 
     */
 </script>

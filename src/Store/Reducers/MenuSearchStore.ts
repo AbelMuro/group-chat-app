@@ -4,7 +4,7 @@ type InitialState = {
     search: string
 }
 
-const useSearchStore = defineStore('search', {
+const useMenuSearchStore = defineStore('menu-search', {
     state: () : InitialState => ({search: ''}),
     actions: {
         updateSearch(action: string) {
@@ -13,4 +13,4 @@ const useSearchStore = defineStore('search', {
     }
 });
 
-export default useSearchStore;
+export default useMenuSearchStore;

@@ -72,7 +72,7 @@
     }
 
     .header_misc{
-        width: 100px;
+        width: fit-content;
         height: fit-content;
         display: flex;
         align-items: center;
@@ -82,7 +82,5 @@
         grid-row: 1/2;
         align-self: center;
     }
-
-
 
 </style>

@@ -1,10 +1,10 @@
 <script setup lang="ts">
     import {watch} from 'vue';
-    import {useSearchStore} from '@/Store';
+    import {useMenuSearchStore} from '@/Store';
     import { storeToRefs } from 'pinia';
     import icons from './icons';
 
-    const store = useSearchStore();
+    const store = useMenuSearchStore();
     const {search} = storeToRefs(store);
     const {updateSearch} = store;
 
